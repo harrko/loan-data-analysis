@@ -1,0 +1,8 @@
+# Data and databases stay out of GitHub (too large, and not ours to republish)
+data/
+*.csv
+*.gzip
+*.parquet
+*.duckdb
+*.duckdb.wal
+.ipynb_checkpoints/

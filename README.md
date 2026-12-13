@@ -69,5 +69,3 @@ The full results of all five queries are in [results/](results).
 5. Run `03_model.ipynb` to train and compare the two models.
 
 To run a single query, use the [DuckDB command line](https://duckdb.org): `duckdb loans.duckdb -f sql/01_chargeoff_by_grade.sql`
-
-`default-prediction.ipynb` is my original 2023 notebook, which `03_model.ipynb` replaces.

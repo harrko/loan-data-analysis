@@ -8,8 +8,9 @@ This project uses a public LendingClub dataset of 2.9 million consumer loans (Ju
 |---|---|---|---|
 | 1. [Clean and load](01_clean_load.ipynb) | Python (pandas) | Cleans the raw file, checks it and loads it into a DuckDB database | Done |
 | 2. [Analyze](sql) | SQL (DuckDB) | Answers five business questions about losses and returns | Done |
-| 3. [Visualize](https://public.tableau.com/app/profile/harrko/viz/CreditRiskDashboard_16803749420120/CreditRiskDashboard) | Tableau | Interactive dashboard of the loan portfolio | Live |
-| 4. Predict | Python (scikit-learn) | Compares logistic regression and random forest for predicting loan defaults | In progress |
+| 3. [Export](02_export.ipynb) | Python | Runs the queries and saves the [results](results) as CSV files for Tableau | Done |
+| 4. [Visualize](https://public.tableau.com/app/profile/harrko/viz/CreditRiskDashboard_16803749420120/CreditRiskDashboard) | Tableau | Interactive dashboard of the loan portfolio | Live |
+| 5. Predict | Python (scikit-learn) | Compares logistic regression and random forest for predicting loan defaults | In progress |
 
 ## Main finding: higher risk only paid off up to grade C
 
@@ -46,11 +47,15 @@ Using each grade's charge-off rate as the budget, I compared each loan purpose w
 4. [Did the interest cover the losses in each grade?](sql/04_interest_vs_losses.sql)
 5. [Which loan purposes did worse than their grades predict?](sql/05_variance_vs_grade.sql)
 
+The full results of all five queries are in [results/](results).
+
 ## Run it
 
 1. Save the LendingClub loan file (2007 to Q3 2020) as `data/Loan_status_2007-2020Q3.csv`. The data is not included here.
 2. Install the Python packages: `pip install pandas duckdb`
 3. Run `01_clean_load.ipynb` to create `loans.duckdb`.
-4. Run a query with the [DuckDB command line](https://duckdb.org): `duckdb loans.duckdb -f sql/01_chargeoff_by_grade.sql`
+4. Run `02_export.ipynb` to run all five queries and save the results.
 
-`default-prediction.ipynb` is my original 2023 notebook. Step 4 will replace it.
+To run a single query, use the [DuckDB command line](https://duckdb.org): `duckdb loans.duckdb -f sql/01_chargeoff_by_grade.sql`
+
+`default-prediction.ipynb` is my original 2023 notebook. Step 5 will replace it.

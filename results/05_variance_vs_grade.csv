@@ -1,0 +1,13 @@
+purpose,finished_loans,actual_pct,expected_pct,variance_pts
+small_business,10261,26.9,24.7,2.2
+debt_consolidation,513298,19.3,18.8,0.4
+credit_card,201189,15.2,15.0,0.2
+major_purchase,17002,16.1,17.1,-1.0
+home_improvement,50777,16.3,17.8,-1.5
+medical,8426,19.4,21.1,-1.7
+car,8750,13.3,15.6,-2.3
+other,42392,19.4,22.0,-2.6
+moving,5370,21.0,23.6,-2.6
+house,3659,20.7,24.0,-3.2
+vacation,4707,17.2,20.6,-3.4
+wedding,2347,12.4,19.4,-7.0

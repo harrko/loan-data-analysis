@@ -2,15 +2,15 @@
 
 This project uses a public LendingClub dataset of 2.9 million consumer loans (June 2007 to September 2020) to show how I work with data in three tools. Credit risk is the example topic.
 
-**Work in progress:** the parts marked below are still being added.
-
 | Step | Tool | What it does | Status |
 |---|---|---|---|
 | 1. [Clean and load](01_clean_load.ipynb) | Python (pandas) | Cleans the raw file, checks it and loads it into a DuckDB database | Done |
 | 2. [Analyze](sql) | SQL (DuckDB) | Answers five business questions about losses and returns | Done |
 | 3. [Export](02_export.ipynb) | Python | Runs the queries and saves the [results](results) as CSV files for Tableau | Done |
-| 4. [Visualize](https://public.tableau.com/app/profile/harrko/viz/CreditRiskDashboard_16803749420120/CreditRiskDashboard) | Tableau | Interactive dashboard of the loan portfolio | Live |
-| 5. Predict | Python (scikit-learn) | Compares logistic regression and random forest for predicting loan defaults | In progress |
+| 4. [Visualize](https://public.tableau.com/app/profile/harrko/viz/CreditRiskDashboard_16803749420120/CreditRiskDashboard) | Tableau | Two dashboards: the loan portfolio, and returns and losses built from the SQL results | Live |
+| 5. [Predict](03_model.ipynb) | Python (scikit-learn) | Compares logistic regression and random forest for predicting loan defaults | Done |
+
+The "Returns and Losses" dashboard covers finished loans issued through 2015, the same scope as the findings below.
 
 ## Main finding: higher risk only paid off up to grade C
 
@@ -39,6 +39,17 @@ Using each grade's charge-off rate as the budget, I compared each loan purpose w
 
 *Charge-off rates of finished loans issued through 2015. Selected purposes; [the query](sql/05_variance_vs_grade.sql) returns all 12 with at least 1,000 loans.*
 
+## Predicting defaults
+
+Both models learned from loans issued through 2014 and were tested on 2015 loans, using only what was known when each loan was made.
+
+| Model | AUC on 2015 loans |
+|---|---|
+| Logistic regression | 0.708 |
+| Random forest | 0.710 |
+
+The two models rank risk almost equally well, so the simpler logistic regression, which is easier to explain, would be my choice. Its coefficients repeat the SQL findings: grade is the strongest signal, small business loans are riskier, and wedding and car loans are safer.
+
 ## All SQL questions
 
 1. [What share of loans was charged off, by grade?](sql/01_chargeoff_by_grade.sql)
@@ -52,10 +63,11 @@ The full results of all five queries are in [results/](results).
 ## Run it
 
 1. Save the LendingClub loan file (2007 to Q3 2020) as `data/Loan_status_2007-2020Q3.csv`. The data is not included here.
-2. Install the Python packages: `pip install pandas duckdb`
+2. Install the Python packages: `pip install pandas duckdb scikit-learn matplotlib`
 3. Run `01_clean_load.ipynb` to create `loans.duckdb`.
 4. Run `02_export.ipynb` to run all five queries and save the results.
+5. Run `03_model.ipynb` to train and compare the two models.
 
 To run a single query, use the [DuckDB command line](https://duckdb.org): `duckdb loans.duckdb -f sql/01_chargeoff_by_grade.sql`
 
-`default-prediction.ipynb` is my original 2023 notebook. Step 5 will replace it.
+`default-prediction.ipynb` is my original 2023 notebook, which `03_model.ipynb` replaces.

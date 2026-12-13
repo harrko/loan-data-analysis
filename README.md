@@ -9,7 +9,7 @@ This project uses a public LendingClub dataset of 2.9 million consumer loans (Ju
 | 1. [Clean and load](01_clean_load.ipynb) | Python (pandas) | Cleans the raw file, checks it and loads it into a DuckDB database | Done |
 | 2. [Analyze](sql) | SQL (DuckDB) | Answers business questions about losses and returns | In progress |
 | 3. [Visualize](https://public.tableau.com/app/profile/harrko/viz/CreditRiskDashboard_16803749420120/CreditRiskDashboard) | Tableau | Interactive dashboard of the loan portfolio | Live |
-| 4. Predict | Python (scikit-learn, XGBoost) | Compares two simple models for loan defaults | In progress |
+| 4. Predict | Python (scikit-learn) | Compares logistic regression and random forest for predicting loan defaults | In progress |
 
 ## First result: charge-offs by grade
 

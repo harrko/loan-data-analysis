@@ -6,3 +6,6 @@ data/
 *.duckdb
 *.duckdb.wal
 .ipynb_checkpoints/
+
+# Query results for Tableau and GitHub
+!results/*.csv

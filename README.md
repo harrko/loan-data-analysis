@@ -7,7 +7,7 @@ This project uses a public LendingClub dataset of 2.9 million consumer loans (Ju
 | Step | Tool | What it does | Status |
 |---|---|---|---|
 | 1. [Clean and load](01_clean_load.ipynb) | Python (pandas) | Cleans the raw file, checks it and loads it into a DuckDB database | Done |
-| 2. [Analyze](sql) | SQL (DuckDB) | Answers business questions about losses and returns | In progress |
+| 2. [Analyze](sql) | SQL (DuckDB) | Answers five business questions about losses and returns | Done |
 | 3. [Visualize](https://public.tableau.com/app/profile/harrko/viz/CreditRiskDashboard_16803749420120/CreditRiskDashboard) | Tableau | Interactive dashboard of the loan portfolio | Live |
 | 4. Predict | Python (scikit-learn) | Compares logistic regression and random forest for predicting loan defaults | In progress |
 
@@ -24,7 +24,27 @@ LendingClub gives each loan a grade from A (lowest risk) to G (highest risk). In
 
 *Finished loans issued through 2015. The first row is a share of the number of loans. The others are a share of the amount lent, over the whole life of the loans, before LendingClub's fees and funding costs.*
 
-Queries: [charge-off rate](sql/01_chargeoff_by_grade.sql), [net loss](sql/03_net_loss_by_grade.sql), [interest against losses](sql/04_interest_vs_losses.sql)
+## Second finding: loan purpose against budget
+
+Using each grade's charge-off rate as the budget, I compared each loan purpose with what its grades predicted. Small business loans did worst, at 2.2 points above budget, and wedding loans did best, at 7.0 points below. Debt consolidation was only 0.4 points above, but it is 59% of all loans, so its excess matters most in total.
+
+| Purpose | Loans | Actual | Expected | Variance (points) |
+|---|---|---|---|---|
+| Small business | 10,261 | 26.9% | 24.7% | +2.2 |
+| Debt consolidation | 513,298 | 19.3% | 18.8% | +0.4 |
+| Credit card | 201,189 | 15.2% | 15.0% | +0.2 |
+| Home improvement | 50,777 | 16.3% | 17.8% | −1.5 |
+| Wedding | 2,347 | 12.4% | 19.4% | −7.0 |
+
+*Charge-off rates of finished loans issued through 2015. Selected purposes; [the query](sql/05_variance_vs_grade.sql) returns all 12 with at least 1,000 loans.*
+
+## All SQL questions
+
+1. [What share of loans was charged off, by grade?](sql/01_chargeoff_by_grade.sql)
+2. [How does the charge-off rate change by issue year?](sql/02_chargeoff_by_year.sql) It rose from 13.7% for 2009 loans to 19.8% for 2015 loans. Later years are too unfinished to judge.
+3. [How much money was lost after recoveries, by grade?](sql/03_net_loss_by_grade.sql)
+4. [Did the interest cover the losses in each grade?](sql/04_interest_vs_losses.sql)
+5. [Which loan purposes did worse than their grades predict?](sql/05_variance_vs_grade.sql)
 
 ## Run it
 

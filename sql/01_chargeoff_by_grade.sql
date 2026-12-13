@@ -26,7 +26,7 @@ WITH grade_totals AS (
 SELECT
     grade,
     finished_loans,
-    charged_off,
+    charged_off::BIGINT AS charged_off,
     ROUND(100.0 * charged_off / finished_loans, 1) AS chargeoff_pct
 FROM grade_totals
 ORDER BY grade;

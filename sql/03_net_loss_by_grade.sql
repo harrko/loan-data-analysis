@@ -30,8 +30,8 @@ WITH grade_totals AS (
 )
 SELECT
     grade,
-    funded,
-    ROUND(unpaid_principal - recoveries + collection_fee, 0) AS net_loss,
+    funded::BIGINT AS funded,
+    (unpaid_principal - recoveries + collection_fee)::BIGINT AS net_loss,
     ROUND(100.0 * net_loss / funded, 1) AS net_loss_pct,
     ROUND(100.0 * recoveries / unpaid_principal, 1) AS recovery_pct
 FROM grade_totals

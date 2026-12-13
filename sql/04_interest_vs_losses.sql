@@ -35,8 +35,8 @@ WITH grade_totals AS (
 )
 SELECT
     grade,
-    funded,
-    ROUND((interest_paid + late_fees_paid) - (unpaid_principal - recoveries + collection_fee), 0) AS net_return,
+    funded::BIGINT AS funded,
+    ((interest_paid + late_fees_paid) - (unpaid_principal - recoveries + collection_fee))::BIGINT AS net_return,
     ROUND(avg_rate_pct, 1) AS avg_rate_pct,
     ROUND(100.0 * (interest_paid + late_fees_paid) / funded, 1) AS interest_and_fees_pct,
     ROUND(100.0 * (unpaid_principal - recoveries + collection_fee) / funded, 1) AS net_loss_pct,

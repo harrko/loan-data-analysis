@@ -5,7 +5,7 @@ This project uses a public LendingClub dataset of 2.9 million consumer loans (Ju
 | Step | Tool | What it does | Status |
 |---|---|---|---|
 | 1. [Clean and load](01_clean_load.ipynb) | Python (pandas) | Cleans the raw file, checks it and loads it into a DuckDB database | Done |
-| 2. [Analyze](sql) | SQL (DuckDB) | Answers five business questions about losses and returns | Done |
+| 2. [Analyze](sql) | SQL (DuckDB) | Answers six business questions about losses and returns | Done |
 | 3. [Export](02_export.ipynb) | Python | Runs the queries and saves the [results](results) as CSV files for Tableau | Done |
 | 4. [Visualize](https://public.tableau.com/app/profile/harrko/viz/CreditRiskDashboard_16803749420120/CreditRiskDashboard) | Tableau | Two dashboards: the loan portfolio, and returns and losses built from the SQL results | Live |
 | 5. [Predict](03_model.ipynb) | Python (scikit-learn) | Compares logistic regression and random forest for predicting loan defaults | Done |
@@ -39,6 +39,19 @@ Using each grade's charge-off rate as the budget, I compared each loan purpose w
 
 *Charge-off rates of finished loans issued through 2015. Selected purposes; [the query](sql/05_variance_vs_grade.sql) returns all 12 with at least 1,000 loans.*
 
+## Third finding: a higher minimum credit score would have cut losses, but also total return
+
+LendingClub lent to borrowers with a FICO score of 660 or more. I tested what a higher minimum would have done. Raising it to 680 would have turned away 35% of the loans and lowered the charge-off rate from 18.1% to 15.6%. The return on the remaining loans rose only slightly, from 9.6% to 10.0%, so the total return fell by 28%, from $1,226 million to $879 million. Above 720 even the return rate fell below the 660 level: the safest borrowers paid such low interest rates that the losses avoided did not make up for the income given up.
+
+| Minimum FICO score | 660 | 680 | 700 | 720 | 740 |
+|---|---|---|---|---|---|
+| Loans kept | 100% | 65.4% | 37.7% | 19.2% | 9.6% |
+| Charge-off rate | 18.1% | 15.6% | 12.9% | 10.4% | 8.5% |
+| Net return (% of amount lent) | 9.6% | 10.0% | 10.1% | 9.5% | 8.8% |
+| **Net return ($ millions)** | **1,226** | **879** | **527** | **253** | **115** |
+
+*Finished loans issued through 2015, using the FICO score when the borrower applied. The data has approved loans only, so it shows what a higher minimum would have done, not a lower one. [The query](sql/06_fico_cutoff.sql) also shows each 20-point band on its own.*
+
 ## Predicting defaults
 
 Both models learned from loans issued through 2014 and were tested on 2015 loans, using only what was known when each loan was made.
@@ -57,15 +70,16 @@ The two models rank risk almost equally well, so the simpler logistic regression
 3. [How much money was lost after recoveries, by grade?](sql/03_net_loss_by_grade.sql)
 4. [Did the interest cover the losses in each grade?](sql/04_interest_vs_losses.sql)
 5. [Which loan purposes did worse than their grades predict?](sql/05_variance_vs_grade.sql)
+6. [What would a higher minimum FICO score have done to losses and returns?](sql/06_fico_cutoff.sql)
 
-The full results of all five queries are in [results/](results).
+The full results of all six queries are in [results/](results).
 
 ## Run it
 
 1. Save the LendingClub loan file (2007 to Q3 2020) as `data/Loan_status_2007-2020Q3.csv`. The data is not included here.
 2. Install the Python packages: `pip install pandas duckdb scikit-learn matplotlib`
 3. Run `01_clean_load.ipynb` to create `loans.duckdb`.
-4. Run `02_export.ipynb` to run all five queries and save the results.
+4. Run `02_export.ipynb` to run all six queries and save the results.
 5. Run `03_model.ipynb` to train and compare the two models.
 
 To run a single query, use the [DuckDB command line](https://duckdb.org): `duckdb loans.duckdb -f sql/01_chargeoff_by_grade.sql`
